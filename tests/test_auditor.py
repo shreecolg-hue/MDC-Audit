@@ -786,7 +786,7 @@ def test_filter_checks_resolved_path_before_reading(tmp_path, monkeypatch):
 def test_filter_trailing_space(tmp_path):
     sf.write(tmp_path / "ok.wav", np.full(100, 0.25), 8000)
     if os.name != "nt":
-        sf.write(tmp_path / "ok.wav ", np.ones(100), 8000)
+        sf.write(tmp_path / "ok.wav ", np.ones(100), 8000, format="WAV")
     df = pd.DataFrame({"path": ["ok.wav ", "ok.wav"]})
     result = auditor.filter_metadata(df, tmp_path, exclude_clipped=True)
     assert result.metadata["path"].tolist() == ["ok.wav"]
